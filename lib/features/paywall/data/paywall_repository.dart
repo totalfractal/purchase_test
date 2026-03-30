@@ -8,6 +8,5 @@ class PaywallRepository {
 
   bool hasPurchased() => _prefs.getBool(AppPrefsKeys.hasPurchased);
 
-  Future<void> markPurchased() =>
-      _prefs.setBool(AppPrefsKeys.hasPurchased, value: true);
+  Future<void> markPurchased() => _prefs.setBool(AppPrefsKeys.hasPurchased, value: true);
 }

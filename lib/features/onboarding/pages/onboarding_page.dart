@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/constants/app_constants.dart';
+import '../../../core/widgets/adaptive_page_shell.dart';
 import '../bloc/onboarding_bloc.dart';
 import '../bloc/onboarding_event.dart';
 import '../bloc/onboarding_state.dart';
@@ -51,6 +52,8 @@ class _OnboardingViewState extends State<_OnboardingView> {
 
   @override
   Widget build(BuildContext context) {
+    final double scale = (MediaQuery.sizeOf(context).width / 390).clamp(0.85, 1.4);
+
     return BlocListener<OnboardingBloc, OnboardingState>(
       listener: (context, state) {
         if (state is OnboardingSuccess) {
@@ -58,28 +61,30 @@ class _OnboardingViewState extends State<_OnboardingView> {
         }
       },
       child: Scaffold(
-        body: SafeArea(
-          child: Column(
-            children: [
-              Expanded(
-                child: PageView.builder(
-                  controller: _pageController,
-                  onPageChanged: (index) => setState(() => _currentStep = index),
-                  itemCount: _totalSteps,
-                  itemBuilder: (context, index) => OnboardingStepView(step: index),
+        body: AdaptivePageShell(
+          child: SafeArea(
+            child: Column(
+              children: [
+                Expanded(
+                  child: PageView.builder(
+                    controller: _pageController,
+                    onPageChanged: (index) => setState(() => _currentStep = index),
+                    itemCount: _totalSteps,
+                    itemBuilder: (context, index) => OnboardingStepView(step: index),
+                  ),
                 ),
-              ),
-              OnboardingProgressDots(total: _totalSteps, current: _currentStep),
-              const SizedBox(height: 16),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 24),
-                child: FilledButton(
-                  onPressed: _nextStep,
-                  child: Text(_currentStep < _totalSteps - 1 ? 'Next' : 'Get started'),
+                OnboardingProgressDots(total: _totalSteps, current: _currentStep),
+                SizedBox(height: 16 * scale),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 24 * scale),
+                  child: FilledButton(
+                    onPressed: _nextStep,
+                    child: Text(_currentStep < _totalSteps - 1 ? 'Next' : 'Get started'),
+                  ),
                 ),
-              ),
-              const SizedBox(height: 32),
-            ],
+                SizedBox(height: 32 * scale),
+              ],
+            ),
           ),
         ),
       ),

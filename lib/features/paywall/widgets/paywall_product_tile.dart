@@ -5,32 +5,38 @@ class PaywallProductTile extends StatelessWidget {
     super.key,
     required this.title,
     required this.price,
-    required this.isHighlighted,
+    required this.isSelected,
+    required this.onTap,
   });
 
   final String title;
   final String price;
-  final bool isHighlighted;
+  final bool isSelected;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
+    final double scale = (MediaQuery.sizeOf(context).width / 390).clamp(0.85, 1.4);
     final colorScheme = Theme.of(context).colorScheme;
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-      decoration: BoxDecoration(
-        color: isHighlighted ? colorScheme.primaryContainer : colorScheme.surface,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: isHighlighted ? colorScheme.primary : colorScheme.outline,
-          width: isHighlighted ? 2 : 1,
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: EdgeInsets.symmetric(horizontal: 20 * scale, vertical: 16 * scale),
+        decoration: BoxDecoration(
+          color: isSelected ? colorScheme.primaryContainer : colorScheme.surface,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+            color: isSelected ? colorScheme.primary : colorScheme.outline,
+            width: isSelected ? 2 : 1,
+          ),
         ),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Text(title, style: Theme.of(context).textTheme.titleMedium),
-          Text(price, style: Theme.of(context).textTheme.bodyMedium),
-        ],
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(title, style: Theme.of(context).textTheme.titleMedium),
+            Text(price, style: Theme.of(context).textTheme.bodyMedium),
+          ],
+        ),
       ),
     );
   }

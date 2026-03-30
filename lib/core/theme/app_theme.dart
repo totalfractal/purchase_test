@@ -9,4 +9,13 @@ abstract final class AppTheme {
           surface: AppColors.surface,
         ),
       );
+
+  static ThemeData get dark => ThemeData(
+        useMaterial3: true,
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: AppColors.primary,
+          brightness: Brightness.dark,
+          surface: AppColors.surfaceDark,
+        ),
+      );
 }

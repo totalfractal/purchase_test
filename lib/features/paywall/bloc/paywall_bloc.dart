@@ -8,6 +8,7 @@ class PaywallBloc extends Bloc<PaywallEvent, PaywallState> {
   PaywallBloc({required this.repository}) : super(const PaywallInitial()) {
     on<PurchaseRequested>(_onPurchaseRequested);
     on<RestoreRequested>(_onRestoreRequested);
+    on<SkipRequested>(_onSkipRequested);
   }
 
   final PaywallRepository repository;
@@ -29,5 +30,12 @@ class PaywallBloc extends Bloc<PaywallEvent, PaywallState> {
     emit(const PaywallLoading());
     // TODO: restore purchases via IAP SDK
     emit(const PaywallInitial());
+  }
+
+  void _onSkipRequested(
+    SkipRequested event,
+    Emitter<PaywallState> emit,
+  ) {
+    emit(const PaywallSkipped());
   }
 }

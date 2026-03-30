@@ -9,3 +9,7 @@ final class PurchaseRequested extends PaywallEvent {
 final class RestoreRequested extends PaywallEvent {
   const RestoreRequested();
 }
+
+final class SkipRequested extends PaywallEvent {
+  const SkipRequested();
+}

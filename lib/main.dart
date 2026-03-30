@@ -7,10 +7,5 @@ import 'core/di.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final prefs = await SharedPreferences.getInstance();
-  runApp(
-    buildDependencyTree(
-      prefs: prefs,
-      child: const App(),
-    ),
-  );
+  runApp(RootComposition(prefs: prefs, child: const App()));
 }

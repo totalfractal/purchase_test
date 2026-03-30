@@ -19,6 +19,10 @@ final class PaywallSuccess extends PaywallState {
   const PaywallSuccess();
 }
 
+final class PaywallSkipped extends PaywallState {
+  const PaywallSkipped();
+}
+
 final class PaywallFailure extends PaywallState {
   const PaywallFailure({required this.message});
 

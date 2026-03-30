@@ -13,9 +13,10 @@ class OnboardingStepView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final double scale = (MediaQuery.sizeOf(context).width / 390).clamp(0.85, 1.4);
     final data = _steps[step];
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 32),
+      padding: EdgeInsets.symmetric(horizontal: 32 * scale),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
@@ -24,7 +25,7 @@ class OnboardingStepView extends StatelessWidget {
             style: Theme.of(context).textTheme.headlineMedium,
             textAlign: TextAlign.center,
           ),
-          const SizedBox(height: 16),
+          SizedBox(height: 16 * scale),
           Text(
             data.body,
             style: Theme.of(context).textTheme.bodyLarge,
